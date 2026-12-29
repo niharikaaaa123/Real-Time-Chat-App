@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-me="{{ me }}">
+  <main class="app">
+    <nav>
+      <h2>Groups</h2>
+      {% for room in groups %}
+        <button class="room" data-room="{{ room }}">{{ room }}</button>
+      {% endfor %}
+      <h2>People</h2>
+      {% for name in users if name != me %}
+        <button class="room person" data-user="{{ name }}">{{ name }}</button>
+      {% endfor %}
+      <form action="{{ url_for('logout') }}" method="post">
+        <button class="plain">Sign out ({{ me }})</button>
+      </form>
+    </nav>
+    <section>
+      <header id="title"></header>
+      <ul id="messages" aria-live="polite"></ul>
+      <form id="composer">
+        <input id="text" maxlength="1000" placeholder="Write a message" autocomplete="off" aria-label="Message">
+        <button>Send</button>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
